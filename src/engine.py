@@ -34,11 +34,12 @@ class Game:
             return
 
         cell = self.board.grid[row][col]
-        if not cell.is_flagged:
-            self.mines_remaining -= 1
-        else:
-            self.mines_remaining += 1
+        was_flagged = cell.is_flagged
         self.board.flag(row, col)
+        if not was_flagged and cell.is_flagged:
+            self.mines_remaining -= 1
+        elif was_flagged and not cell.is_flagged:
+            self.mines_remaining += 1
 
     def is_game_over(self) -> bool:
         return self.game_state in (GameState.WON, GameState.LOST)
